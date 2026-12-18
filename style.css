@@ -1,0 +1,327 @@
+:root {
+  --background: #f3f9fd;
+  --surface: #ffffff;
+  --sky: #cdeaff;
+  --sky-soft: #eaf6ff;
+  --line: #d4e6f2;
+  --control-line: #a9c9df;
+  --text: #15344c;
+  --muted: #4b6478;
+  --accent: #175a86;
+  --shadow: #173e6010;
+  --warning-text: #9b2333;
+  --warning-bg: #fff0f2;
+
+  color-scheme: light;
+  font-family: system-ui, "Malgun Gothic", sans-serif;
+  color: var(--text);
+  background: var(--background);
+  line-height: 1.5;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none; }
+body { margin: 0; }
+p, h1, h2 { margin: 0; }
+
+.container {
+  width: min(100%, 65rem);
+  margin-inline: auto;
+  padding: clamp(1.25rem, 5vw, 3rem);
+}
+
+.page-header {
+  padding: clamp(1.5rem, 5vw, 3rem);
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: linear-gradient(125deg, var(--sky-soft), var(--sky));
+}
+
+.school-name {
+  color: var(--accent);
+  font-size: 0.9375rem;
+  font-weight: 700;
+}
+
+h1 {
+  margin-block: 0.35rem 1rem;
+  font-size: clamp(2.25rem, 8vw, 3.75rem);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+}
+
+time, .feedback, .empty, .page-footer { color: var(--muted); }
+
+time {
+  display: inline-block;
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--surface);
+  font-size: 0.875rem;
+}
+
+.date-controls, .week-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.date-controls button { padding-inline: 0.625rem; }
+
+#date-picker {
+  flex: 0 1 auto;
+  min-width: 8.5rem;
+}
+
+.week-controls { margin-top: 0.75rem; }
+
+.week-days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  flex: 0 1 22rem;
+  max-width: 100%;
+}
+
+.week-day {
+  padding-inline: 0.125rem;
+  font-size: 0.8125rem;
+}
+
+.weekend { color: var(--muted); }
+
+.week-day[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--sky);
+  color: var(--accent);
+}
+
+.date-controls button:disabled, .week-day:disabled { cursor: default; }
+
+#today {
+  padding-inline: 0.625rem;
+  font-size: 0.875rem;
+}
+
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-block: 1rem;
+  font-size: 0.875rem;
+}
+
+button, input {
+  min-height: 2.75rem;
+  border: 1px solid var(--control-line);
+  border-radius: 0.625rem;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  flex-shrink: 0;
+  padding-inline: 0.875rem;
+  color: var(--accent);
+  font-weight: 650;
+  cursor: pointer;
+}
+
+#refresh { margin-left: auto; }
+button:hover { background: var(--sky-soft); }
+button:disabled { opacity: 0.6; cursor: wait; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.meal-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.875rem;
+  align-items: start;
+}
+
+.meal-card {
+  overflow-wrap: anywhere;
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 1.125rem;
+  background: var(--surface);
+  box-shadow: 0 0.25rem 1rem var(--shadow);
+}
+
+.meal-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  font-size: 1.25rem;
+}
+
+.meal-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  place-items: center;
+  border-radius: 0.625rem;
+  background: var(--sky-soft);
+  font-size: 1rem;
+}
+
+.calories {
+  padding: 0.2rem 0.55rem;
+  border-radius: 0.375rem;
+  background: var(--sky-soft);
+  color: var(--accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.menu {
+  margin: 0.875rem 0 0;
+  padding-left: 1.25rem;
+}
+
+.menu li + li { margin-top: 0.45rem; }
+.menu li::marker { color: var(--accent); }
+
+.allergen-tags {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  max-width: 100%;
+  vertical-align: middle;
+}
+
+.allergen-tag {
+  padding: 0.125rem 0.375rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--sky-soft);
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.allergy-settings {
+  margin-top: 1rem;
+  padding: 0.25rem 0.875rem;
+  border: 1px solid var(--line);
+  border-radius: 0.875rem;
+  background: var(--surface);
+}
+
+.allergy-settings summary { font-weight: 650; }
+
+.allergy-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.375rem), 1fr));
+  gap: 0.25rem 0.5rem;
+  min-width: 0;
+  margin: 0 0 0.625rem;
+  padding: 0;
+  border: 0;
+  font-size: 0.875rem;
+}
+
+.allergy-options legend { margin-bottom: 0.375rem; color: var(--muted); }
+
+.allergy-options label {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2.75rem;
+  cursor: pointer;
+}
+
+.allergy-options input {
+  flex: none;
+  width: 1rem;
+  height: 1rem;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--accent);
+}
+
+#allergy-status:not(:empty) {
+  margin-bottom: 0.625rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.menu .allergy-match {
+  padding: 0.25rem 0.375rem;
+  border-radius: 0.375rem;
+  background: var(--warning-bg);
+  color: var(--warning-text);
+  font-weight: 700;
+}
+
+.allergy-warning { margin-inline-end: 0.375rem; }
+
+.nutrition {
+  margin-top: 0.875rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.nutrition summary {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.nutrition-list {
+  margin: 0.125rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+
+.nutrition-list li + li { margin-top: 0.25rem; }
+
+.empty { margin-top: 0.875rem; font-size: 0.9rem; }
+
+.page-footer {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8125rem;
+}
+
+.source { margin-bottom: 0.75rem; }
+a { color: inherit; text-underline-offset: 0.2em; }
+summary { width: fit-content; padding-block: 0.5rem; cursor: pointer; }
+form { margin-top: 0.5rem; }
+
+.key-field {
+  display: flex;
+  gap: 0.5rem;
+  max-width: 24rem;
+  margin-top: 0.375rem;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding-inline: 0.625rem;
+  font-size: 1rem;
+}
+
+#key-hint, #key-status:not(:empty) { margin-top: 0.5rem; }
+
+@media (max-width: 43rem) {
+  .meal-grid { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>중앙고급식</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="sample-data.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="container">
+      <header class="page-header">
+        <p class="school-name" id="school-name"></p>
+        <h1>중앙고급식</h1>
+        <div class="date-controls">
+          <button id="previous-day" type="button" aria-label="이전 날짜">◀</button>
+          <time id="meal-date"></time>
+          <button id="next-day" type="button" aria-label="다음 날짜">▶</button>
+          <input id="date-picker" type="date" aria-label="급식 날짜 선택" min="0001-01-01" max="9999-12-31">
+        </div>
+        <div class="week-controls">
+          <div id="week-days" class="week-days" role="group" aria-label="선택한 날짜가 속한 주"></div>
+          <button id="today" type="button">오늘</button>
+        </div>
+      </header>
+
+      <details class="allergy-settings">
+        <summary>⚠️ 내 알레르기</summary>
+        <fieldset class="allergy-options" id="allergy-options">
+          <legend>강조할 알레르기 선택</legend>
+        </fieldset>
+        <p id="allergy-status" role="status"></p>
+      </details>
+
+      <div class="feedback">
+        <p id="status" role="status"></p>
+        <button id="refresh" type="button">새로고침</button>
+      </div>
+
+      <div class="meal-grid" id="meals" aria-label="선택한 날짜의 식단"></div>
+      <template id="meal-template">
+        <article class="meal-card">
+          <header class="meal-heading">
+            <h2><span class="meal-icon" aria-hidden="true"></span><span class="meal-name"></span></h2>
+            <p class="calories" hidden></p>
+          </header>
+          <ul class="menu" hidden></ul>
+          <p class="empty">식단을 불러오는 중입니다.</p>
+          <details class="nutrition">
+            <summary>영양 정보 보기</summary>
+            <ul class="nutrition-list" hidden></ul>
+            <p class="nutrition-empty">등록된 영양 정보가 없습니다.</p>
+          </details>
+        </article>
+      </template>
+
+      <footer class="page-footer">
+        <p class="source" id="api-source">출처 · <a href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17320190722180924242823&amp;infSeq=2">나이스 교육정보 개방 포털 급식식단정보</a></p>
+        <p class="source" id="sample-source" hidden>출처 · 앱에 포함된 예시 식단</p>
+        <details>
+          <summary>⚙️ 설정</summary>
+          <form id="key-form">
+            <label for="api-key">발급받은 인증키</label>
+            <div class="key-field">
+              <input id="api-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="key-hint">
+              <button type="submit">저장</button>
+            </div>
+            <p id="key-hint">이 브라우저에만 저장됩니다. 키를 지우려면 칸을 비우고 저장하세요.</p>
+            <p id="key-status" role="status"></p>
+          </form>
+        </details>
+      </footer>
+    </main>
+  </body>
+</html>
